@@ -4,6 +4,8 @@ package com.main.metodologia_agil.controller;
 import com.main.metodologia_agil.model.EquipamentoDTO;
 import com.main.metodologia_agil.service.EquipamentoService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,5 +20,10 @@ public class EquipamentoController {
     @PostMapping
     public String addEquipamento(@RequestBody EquipamentoDTO equipamento) {
         return service.addEquipamento(equipamento);
+    }
+    
+    @DeleteMapping("/{id}")
+    public String deleteEquipamento(@PathVariable int id){
+        return service.deleteEquipamento(id);
     }
 }

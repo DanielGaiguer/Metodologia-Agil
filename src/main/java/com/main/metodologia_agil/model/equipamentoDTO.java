@@ -66,6 +66,4 @@ public class EquipamentoDTO {
         this.idDepartamento = idDepartamento;
     }
 
-
-    
 }
