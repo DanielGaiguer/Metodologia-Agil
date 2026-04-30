@@ -56,4 +56,24 @@ public class EquipamentoDAO {
     
         return false;
     }
+    
+    public String deleteEquipamento(int id) {
+          try{
+            Connection conn = Conexao.conectar();
+            PreparedStatement stmt = null;
+            
+            stmt = conn.prepareStatement("delete from equipamento where id = ?");
+            
+            stmt.setInt(1, id);
+            
+            stmt.executeUpdate();
+
+            
+        }catch(SQLException e){
+            e.printStackTrace();
+            return "Erro ao deletar equipamento";
+        }
+        
+        return "Equipamento deletado com sucesso.";
+    }
 }

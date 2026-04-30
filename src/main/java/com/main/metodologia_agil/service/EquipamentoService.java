@@ -21,4 +21,8 @@ public class EquipamentoService {
         
         return repository.addEquipamento(equipamento);
     }
+    
+    public String deleteEquipamento(int id){
+        return repository.deleteEquipamento(id);
+    }
 }
