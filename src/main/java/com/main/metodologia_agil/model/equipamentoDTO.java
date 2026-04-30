@@ -2,23 +2,23 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.main.metodologia_agil.repositoy;
+package com.main.metodologia_agil.model;
 
 /**
  *
  * @author gaigu
  */
-public class equipamentoDAO {
+public class EquipamentoDTO {
     private Integer id;
     private String codigo_patrimonio;
     private String tipo;
     private String marca;
     private int id_departamento;
 
-    public equipamentoDAO() {
+    public EquipamentoDTO() {
     }
 
-    public equipamentoDAO(Integer id, String codigo_patrimonio, String tipo, String marca, int id_departamento) {
+    public EquipamentoDTO(Integer id, String codigo_patrimonio, String tipo, String marca, int id_departamento) {
         this.id = id;
         this.codigo_patrimonio = codigo_patrimonio;
         this.tipo = tipo;
