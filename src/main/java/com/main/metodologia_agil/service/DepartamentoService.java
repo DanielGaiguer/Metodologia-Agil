@@ -4,10 +4,9 @@
  */
 package com.main.metodologia_agil.service;
 
-/**
- *
- * @author gaigu
- */
+import org.springframework.stereotype.Service;
+
+@Service
 public class DepartamentoService {
-    
+
 }

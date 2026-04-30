@@ -4,10 +4,21 @@
  */
 package com.main.metodologia_agil.service;
 
-/**
- *
- * @author gaigu
- */
+import com.main.metodologia_agil.model.EquipamentoDTO;
+import com.main.metodologia_agil.repositoy.EquipamentoDAO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
 public class EquipamentoService {
+    @Autowired
+    private EquipamentoDAO repository;
     
+    public String addEquipamento(EquipamentoDTO equipamento){
+        if (!repository.IdDepartamentoExiste(equipamento.getIdDepartamento())){
+            return "Erro, este departamento não existe";
+        }
+        
+        return repository.addEquipamento(equipamento);
+    }
 }

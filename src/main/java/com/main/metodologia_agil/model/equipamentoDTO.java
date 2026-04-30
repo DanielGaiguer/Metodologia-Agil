@@ -10,22 +10,21 @@ package com.main.metodologia_agil.model;
  */
 public class EquipamentoDTO {
     private Integer id;
-    private String codigo_patrimonio;
+    private String codigoPatrimonio;
     private String tipo;
     private String marca;
-    private int id_departamento;
+    private int idDepartamento;
 
     public EquipamentoDTO() {
     }
 
-    public EquipamentoDTO(Integer id, String codigo_patrimonio, String tipo, String marca, int id_departamento) {
+    public EquipamentoDTO(Integer id, String codigoPatrimonio, String tipo, String marca, int idDepartamento) {
         this.id = id;
-        this.codigo_patrimonio = codigo_patrimonio;
+        this.codigoPatrimonio = codigoPatrimonio;
         this.tipo = tipo;
         this.marca = marca;
-        this.id_departamento = id_departamento;
+        this.idDepartamento = idDepartamento;
     }
-    
 
     public Integer getId() {
         return id;
@@ -33,14 +32,6 @@ public class EquipamentoDTO {
 
     public void setId(Integer id) {
         this.id = id;
-    }
-
-    public String getCodigo_patrimonio() {
-        return codigo_patrimonio;
-    }
-
-    public void setCodigo_patrimonio(String codigo_patrimonio) {
-        this.codigo_patrimonio = codigo_patrimonio;
     }
 
     public String getTipo() {
@@ -59,13 +50,22 @@ public class EquipamentoDTO {
         this.marca = marca;
     }
 
-    public int getId_departamento() {
-        return id_departamento;
+    public String getCodigoPatrimonio() {
+        return codigoPatrimonio;
     }
 
-    public void setId_departamento(int id_departamento) {
-        this.id_departamento = id_departamento;
+    public void setCodigoPatrimonio(String codigoPatrimonio) {
+        this.codigoPatrimonio = codigoPatrimonio;
     }
-    
+
+    public int getIdDepartamento() {
+        return idDepartamento;
+    }
+
+    public void setIdDepartamento(int idDepartamento) {
+        this.idDepartamento = idDepartamento;
+    }
+
+
     
 }
