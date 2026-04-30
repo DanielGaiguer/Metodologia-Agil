@@ -1,15 +1,15 @@
 
-package com.main.metodologia_agil.repositoy;
+package com.main.metodologia_agil.model;
 
-public class departamentoDAO {
+public class DepartamentoDTO {
     private Integer id;
     private String nome;
     private int andar;
 
-    public departamentoDAO() {
+    public DepartamentoDTO() {
     }
 
-    public departamentoDAO(Integer id, String nome, int andar) {
+    public DepartamentoDTO(Integer id, String nome, int andar) {
         this.id = id;
         this.nome = nome;
         this.andar = andar;
