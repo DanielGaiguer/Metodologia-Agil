@@ -5,10 +5,13 @@
 package com.main.metodologia_agil.repositoy;
 
 import com.main.metodologia_agil.model.EquipamentoDTO;
+import com.main.metodologia_agil.model.EquipamentoDepartamentoDTO;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -34,6 +37,34 @@ public class EquipamentoDAO {
         }
         
         return "Equipamento adicionado com sucesso.";
+    }
+    
+    public List<EquipamentoDepartamentoDTO> listEquipamentos() {
+        List<EquipamentoDepartamentoDTO> equipamentos = new ArrayList<>();
+        try{
+            Connection conn = Conexao.conectar();
+            
+            PreparedStatement stmt = null;
+            ResultSet rs = null;
+            
+            stmt = conn.prepareStatement("Select * from equipamento inner join departamento on equipamento.id_departamento = departamento.id");
+            rs = stmt.executeQuery();
+            
+            while (rs.next()){
+                EquipamentoDepartamentoDTO equipamento = new EquipamentoDepartamentoDTO();
+                equipamento.setCodigoPatrimonio(rs.getString("codigo_patrimonio"));
+                equipamento.setTipo(rs.getString("tipo"));
+                equipamento.setMarca(rs.getString("marca"));
+                equipamento.setNome(rs.getString("nome"));
+                equipamento.setAndar(rs.getInt("andar"));
+                equipamentos.add(equipamento);
+            }
+         
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+        
+        return equipamentos;
     }
     
     public boolean IdDepartamentoExiste(int id){

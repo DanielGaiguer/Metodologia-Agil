@@ -4,10 +4,7 @@
  */
 package com.main.metodologia_agil.model;
 
-/**
- *
- * @author gaigu
- */
+
 public class EquipamentoDTO {
     private Integer id;
     private String codigoPatrimonio;
