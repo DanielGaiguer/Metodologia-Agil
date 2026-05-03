@@ -5,6 +5,7 @@
 package com.main.metodologia_agil.controller;
 
 import com.main.metodologia_agil.model.EquipamentoDTO;
+import com.main.metodologia_agil.model.RelatorioDTO;
 import com.main.metodologia_agil.service.DepartamentoService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,11 @@ public class DepartamentoController {
     @GetMapping("/departamentos/{id}/equipamentos")
     public List<EquipamentoDTO> listFilterEquipamentos(@PathVariable int id) {
         return service.listFilterEquipamentos(id);
+    }
+    
+    @GetMapping("/relatorios/contagem-por-departamento")
+    public List<RelatorioDTO> relatorioDepartamento(){
+        return service.relatorioDepartamento();
     }
     
     @GetMapping("/equipamentos/busca")

@@ -5,6 +5,7 @@
 package com.main.metodologia_agil.repositoy;
 
 import com.main.metodologia_agil.model.EquipamentoDTO;
+import com.main.metodologia_agil.model.RelatorioDTO;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -70,5 +71,30 @@ public class DepartamentoDAO {
         }
         
         return equipamento;
+    }
+    
+    public List<RelatorioDTO> relatorioDepartamento() {
+        List<RelatorioDTO> relatorios = new ArrayList<RelatorioDTO>();
+         try{
+            Connection conn = Conexao.conectar();
+            
+            PreparedStatement stmt = null;
+            ResultSet rs = null;
+            
+            stmt = conn.prepareStatement("Select nome as nomeDepartamento, count(departamento.id) as totalDepartamento from departamento left join equipamento on id_departamento = departamento.id group by departamento.nome");
+            rs = stmt.executeQuery();
+            
+            while (rs.next()){
+                RelatorioDTO relatorio = new RelatorioDTO();
+                relatorio.setDepartamento(rs.getString("nomeDepartamento"));
+                relatorio.setTotalEquipamentos(rs.getInt("totalDepartamento"));
+                relatorios.add(relatorio);
+            }
+            
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+        
+        return relatorios;
     }
 }
