@@ -43,4 +43,32 @@ public class DepartamentoDAO {
         
         return equipamentos;
     }
+    
+    public EquipamentoDTO getEquipamentoCodigo(String codigo){
+        EquipamentoDTO equipamento = new EquipamentoDTO();
+        try{
+            Connection conn = Conexao.conectar();
+            
+            PreparedStatement stmt = null;
+            ResultSet rs = null;
+            
+            stmt = conn.prepareStatement("Select * from equipamento where codigo_patrimonio = ?");
+            stmt.setString(1, codigo);
+            rs = stmt.executeQuery();
+            
+            while (rs.next()){
+                equipamento.setId(rs.getInt("id"));
+                equipamento.setCodigoPatrimonio(rs.getString("codigo_patrimonio"));
+                equipamento.setTipo(rs.getString("tipo"));
+                equipamento.setMarca(rs.getString("marca"));
+                equipamento.setIdDepartamento(rs.getInt("id_departamento"));
+            }
+            
+            return equipamento;
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+        
+        return equipamento;
+    }
 }

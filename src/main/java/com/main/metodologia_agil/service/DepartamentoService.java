@@ -18,4 +18,8 @@ public class DepartamentoService {
     public List<EquipamentoDTO> listFilterEquipamentos(int id) {
         return repository.listFilterEquipamentos(id);
     }
+    
+    public EquipamentoDTO getEquipamentoCodigo(String codigo) {
+        return repository.getEquipamentoCodigo(codigo);
+    }
 }
