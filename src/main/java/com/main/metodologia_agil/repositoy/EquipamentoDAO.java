@@ -52,10 +52,11 @@ public class EquipamentoDAO {
             
             while (rs.next()){
                 EquipamentoDepartamentoDTO equipamento = new EquipamentoDepartamentoDTO();
+                equipamento.setId(rs.getInt("id"));
                 equipamento.setCodigoPatrimonio(rs.getString("codigo_patrimonio"));
                 equipamento.setTipo(rs.getString("tipo"));
                 equipamento.setMarca(rs.getString("marca"));
-                equipamento.setNome(rs.getString("nome"));
+                equipamento.setNomeDepartamento(rs.getString("nome"));
                 equipamento.setAndar(rs.getInt("andar"));
                 equipamentos.add(equipamento);
             }

@@ -13,20 +13,18 @@ public class EquipamentoDepartamentoDTO {
     private String codigoPatrimonio;
     private String tipo;
     private String marca;
-    private Integer idDepartamento;
-    private String nome;
+    private String nomeDepartamento;
     private int andar;
 
     public EquipamentoDepartamentoDTO() {
     }
 
-    public EquipamentoDepartamentoDTO(Integer id, String codigoPatrimonio, String tipo, String marca, Integer idDepartamento, String nome, int andar) {
+    public EquipamentoDepartamentoDTO(Integer id, String codigoPatrimonio, String tipo, String marca, String nomeDepartamento, int andar) {
         this.id = id;
         this.codigoPatrimonio = codigoPatrimonio;
         this.tipo = tipo;
         this.marca = marca;
-        this.idDepartamento = idDepartamento;
-        this.nome = nome;
+        this.nomeDepartamento = nomeDepartamento;
         this.andar = andar;
     }
 
@@ -62,20 +60,12 @@ public class EquipamentoDepartamentoDTO {
         this.marca = marca;
     }
 
-    public Integer getIdDepartamento() {
-        return idDepartamento;
+    public String getNomeDepartamento() {
+        return nomeDepartamento;
     }
 
-    public void setIdDepartamento(Integer idDepartamento) {
-        this.idDepartamento = idDepartamento;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setNomeDepartamento(String nome) {
+        this.nomeDepartamento = nome;
     }
 
     public int getAndar() {
