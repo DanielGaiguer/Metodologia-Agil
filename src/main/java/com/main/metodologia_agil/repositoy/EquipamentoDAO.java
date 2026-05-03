@@ -67,6 +67,30 @@ public class EquipamentoDAO {
         return equipamentos;
     }
     
+    public String editEquipamento(EquipamentoDTO equipamento) {
+        try{
+            Connection conn = Conexao.conectar();
+            PreparedStatement stmt = null;
+            
+            stmt = conn.prepareStatement("update equipamento set codigo_patrimonio = ?, tipo = ?, marca = ?, id_departamento = ? where id = ?");
+            
+            stmt.setString(1, equipamento.getCodigoPatrimonio());
+            stmt.setString(2, equipamento.getTipo());
+            stmt.setString(3, equipamento.getMarca());
+            stmt.setInt(4, equipamento.getIdDepartamento());
+            stmt.setInt(5, equipamento.getId());
+            
+            stmt.executeUpdate();
+            
+            
+        }catch(SQLException e){
+            e.printStackTrace();
+            return "Erro ao atualizar equipamento";
+        }
+        
+        return "Equipamento atualizado com sucesso.";
+    }
+    
     public boolean IdDepartamentoExiste(int id){
          try {
             Connection conn = Conexao.conectar();

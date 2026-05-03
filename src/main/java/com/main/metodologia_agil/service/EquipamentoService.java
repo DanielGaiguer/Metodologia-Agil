@@ -28,6 +28,10 @@ public class EquipamentoService {
         return repository.addEquipamento(equipamento);
     }
     
+    public String editEquipamento(EquipamentoDTO equipamento) {
+        return repository.editEquipamento(equipamento);
+    }
+    
     public String deleteEquipamento(int id){
         return repository.deleteEquipamento(id);
     }
