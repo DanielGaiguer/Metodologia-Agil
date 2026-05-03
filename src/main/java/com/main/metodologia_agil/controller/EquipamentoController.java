@@ -31,7 +31,7 @@ public class EquipamentoController {
         return service.addEquipamento(equipamento);
     }
     
-    @PutMapping("{id}")
+    @PutMapping("/{id}")
     public String editEquipamento(@PathVariable int id, @RequestBody EquipamentoDTO equipamento){
         equipamento.setId(id);
         return service.editEquipamento(equipamento);
