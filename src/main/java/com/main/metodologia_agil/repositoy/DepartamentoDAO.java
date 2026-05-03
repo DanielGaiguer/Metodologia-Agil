@@ -4,10 +4,43 @@
  */
 package com.main.metodologia_agil.repositoy;
 
-/**
- *
- * @author gaigu
- */
+import com.main.metodologia_agil.model.EquipamentoDTO;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.stereotype.Repository;
+
+@Repository
 public class DepartamentoDAO {
-    
+    public List<EquipamentoDTO> listFilterEquipamentos(int id) {
+        List<EquipamentoDTO> equipamentos = new ArrayList<EquipamentoDTO>();
+        try{
+            Connection conn = Conexao.conectar();
+            
+            PreparedStatement stmt = null;
+            ResultSet rs = null;
+            
+            stmt = conn.prepareStatement("Select * from equipamento where id_departamento = ?");
+            stmt.setInt(1, id);
+            rs = stmt.executeQuery();
+            
+            while (rs.next()){
+                EquipamentoDTO equipamento = new EquipamentoDTO();
+                equipamento.setId(rs.getInt("id"));
+                equipamento.setCodigoPatrimonio(rs.getString("codigo_patrimonio"));
+                equipamento.setTipo(rs.getString("tipo"));
+                equipamento.setMarca(rs.getString("marca"));
+                equipamento.setIdDepartamento(rs.getInt("id_departamento"));
+                equipamentos.add(equipamento);
+            }
+         
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+        
+        return equipamentos;
+    }
 }

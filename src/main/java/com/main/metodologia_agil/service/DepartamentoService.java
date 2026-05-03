@@ -4,9 +4,18 @@
  */
 package com.main.metodologia_agil.service;
 
+import com.main.metodologia_agil.model.EquipamentoDTO;
+import com.main.metodologia_agil.repositoy.DepartamentoDAO;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class DepartamentoService {
-
+    @Autowired
+    private DepartamentoDAO repository;
+    
+    public List<EquipamentoDTO> listFilterEquipamentos(int id) {
+        return repository.listFilterEquipamentos(id);
+    }
 }
