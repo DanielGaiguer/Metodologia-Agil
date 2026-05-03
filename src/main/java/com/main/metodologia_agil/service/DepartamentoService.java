@@ -5,6 +5,7 @@
 package com.main.metodologia_agil.service;
 
 import com.main.metodologia_agil.model.EquipamentoDTO;
+import com.main.metodologia_agil.model.RelatorioDTO;
 import com.main.metodologia_agil.repositoy.DepartamentoDAO;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,5 +22,9 @@ public class DepartamentoService {
     
     public EquipamentoDTO getEquipamentoCodigo(String codigo) {
         return repository.getEquipamentoCodigo(codigo);
+    }
+    
+    public List<RelatorioDTO> relatorioDepartamento() {
+        return repository.relatorioDepartamento();
     }
 }
